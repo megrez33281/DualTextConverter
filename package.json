@@ -8,6 +8,7 @@
   "main": "main.js",
   "scripts": {
     "start": "chcp 65001 && electron .",
+    "test": "node --test",
     "dist": "electron-builder"
   },
   "type": "commonjs",
@@ -25,7 +26,8 @@
       "output": "dist"
     },
     "files": [
-      "**/*"
+      "**/*",
+      "!test/**"
     ],
     "win": {
       "target": "nsis",

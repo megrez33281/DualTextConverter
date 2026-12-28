@@ -1,34 +1,10 @@
 // main.js
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
-const OpenCC = require('opencc-js');
-
-// 初始化 OpenCC 轉換器
-const s2tConverter = OpenCC.Converter({ from: 'cn', to: 'tw' });
-const t2sConverter = OpenCC.Converter({ from: 'tw', to: 'cn' });
+// 繁簡轉換的規則在 s2t-rules.js 和 t2s-rules.js
+const { s2t: s2tCustom, t2s: t2sCustom } = require('./converter');
 
 // --- Helper Functions ---
-const t2sCustom = (text) => {
-    // 處理繁體轉簡體
-    //console.log("呼叫繁轉簡體", text)
-    return t2sConverter(text);
-};
-
-const s2tCustom = (text) => {
-    // 處理簡體轉繁體，並修正常見錯誤
-    let convertedText = s2tConverter(text);
-    const replacedList = [
-        ["纔", "才"], ["羣", "群"], ["麪", "麵"], ["茍", "苟"],
-        ["莪", "我"], ["甯", "寧"], ["実", "實"], ["満", "滿"],
-        ["裏", "裡"], ["着", "著"],
-    ];
-    for (const [charFrom, charTo] of replacedList) {
-        const regex = new RegExp(charFrom, 'g');
-        convertedText = convertedText.replace(regex, charTo);
-    }
-    return convertedText;
-};
-
 // 將文字轉為 NCR Hex 格式 (e.g., 以下)
 const textToNcrHex = (text) => {
     if (!text) return '';
