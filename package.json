@@ -3,7 +3,7 @@
     "opencc-js": "^1.0.5"
   },
   "name": "simple_traditional_chinese_transfer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "timely transfer simple chinese to traditional chinece or reverse",
   "main": "main.js",
   "scripts": {

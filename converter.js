@@ -22,12 +22,15 @@ const s2tVariants = {
   '着': '著',
 };
 const variantPattern = new RegExp(`[${Object.keys(s2tVariants).join('')}]`, 'g');
-const unifyVariants = (text) => text.replace(variantPattern, (char) => s2tVariants[char]);
+// 「干淨」是只轉了一半的「乾淨」，OpenCC 認不出來，一起補上
+const unifyVariants = (text) => text
+  .replace(variantPattern, (char) => s2tVariants[char])
+  .replace(/干(?=淨)/g, '乾');
 
 function compileRules(rules) {
   const compiled = new Map();
   for (const [char, list] of Object.entries(rules)) {
-    compiled.set(char, list.map(([source, to]) => [new RegExp(source, 'y'), to]));
+    compiled.set(char, list.map(([source, to]) => [new RegExp(source, 'my'), to]));
   }
   return compiled;
 }
